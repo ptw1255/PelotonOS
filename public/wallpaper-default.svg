@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#071326" />
+      <stop offset="32%" stop-color="#102a49" />
+      <stop offset="56%" stop-color="#1f4c73" />
+      <stop offset="68%" stop-color="#3c6f94" />
+      <stop offset="76%" stop-color="#153252" />
+      <stop offset="100%" stop-color="#060f1d" />
+    </linearGradient>
+    <radialGradient id="twilight" cx="62%" cy="62%" r="48%">
+      <stop offset="0%" stop-color="#7ec4e8" stop-opacity="0.38" />
+      <stop offset="45%" stop-color="#2c6f9e" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#071326" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="coolGlow" cx="24%" cy="32%" r="42%">
+      <stop offset="0%" stop-color="#0a84ff" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#0a84ff" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="warmHorizon" cx="68%" cy="66%" r="28%">
+      <stop offset="0%" stop-color="#d8b89c" stop-opacity="0.26" />
+      <stop offset="55%" stop-color="#8a6c7a" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#102a49" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9bd0ea" stop-opacity="0" />
+      <stop offset="50%" stop-color="#9bd0ea" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#0b1f38" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="waterShimmer" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0a84ff" stop-opacity="0" />
+      <stop offset="55%" stop-color="#93d3f2" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#0a84ff" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#sky)" />
+  <rect width="1920" height="1080" fill="url(#twilight)" />
+  <rect width="1920" height="1080" fill="url(#coolGlow)" />
+  <rect width="1920" height="1080" fill="url(#warmHorizon)" />
+
+  <!-- Distant coastal ridge -->
+  <path
+    d="M0 680 Q240 610 520 650 T1060 645 T1520 620 T1920 655 L1920 760 L0 760 Z"
+    fill="#0c2038"
+    fill-opacity="0.62"
+  />
+  <!-- Foreground headland silhouette -->
+  <path
+    d="M0 715 Q310 668 620 712 T1240 704 T1920 686 L1920 820 L0 820 Z"
+    fill="#09192d"
+    fill-opacity="0.80"
+  />
+
+  <!-- Horizon mist band -->
+  <rect x="0" y="610" width="1920" height="150" fill="url(#mist)" />
+
+  <!-- Deep twilight ocean -->
+  <rect x="0" y="720" width="1920" height="360" fill="#071526" fill-opacity="0.86" />
+  <path
+    d="M0 760 Q480 738 960 768 T1920 752 L1920 1080 L0 1080 Z"
+    fill="#050e1c"
+    fill-opacity="0.72"
+  />
+
+  <!-- Subtle light reflections across water -->
+  <ellipse cx="1220" cy="790" rx="460" ry="18" fill="url(#waterShimmer)" />
+  <ellipse cx="1140" cy="840" rx="340" ry="12" fill="url(#waterShimmer)" opacity="0.65" />
+  <ellipse cx="1280" cy="895" rx="260" ry="8" fill="url(#waterShimmer)" opacity="0.45" />
+</svg>
