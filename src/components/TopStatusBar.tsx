@@ -4,6 +4,7 @@ import {
   Check,
   ChevronLeft,
   Heart,
+  Settings,
   SlidersHorizontal,
   Tv,
 } from "lucide-react";
@@ -18,6 +19,7 @@ interface TopStatusBarProps {
   onEditProfile: () => void;
   onOpenAppleTv: () => void;
   onOpenBridge: () => void;
+  onOpenSettings: () => void;
   onGoHome: () => void;
   ftmsBroadcasting: boolean;
   hrConnected: boolean;
@@ -37,6 +39,7 @@ export function TopStatusBar({
   onEditProfile,
   onOpenAppleTv,
   onOpenBridge,
+  onOpenSettings,
   onGoHome,
   ftmsBroadcasting,
   hrConnected,
@@ -141,6 +144,16 @@ export function TopStatusBar({
                   <SlidersHorizontal className="h-3.5 w-3.5 text-white/65" />
                   Edit FTP &amp; Zones
                 </button>
+                <button
+                  onClick={() => {
+                    setMenuOpen(false);
+                    onOpenSettings();
+                  }}
+                  className="flex w-full items-center gap-2 rounded-[14px] px-3 py-2 text-[12px] font-medium text-white/85 transition hover:bg-white/[0.1]"
+                >
+                  <Settings className="h-3.5 w-3.5 text-white/65" />
+                  Settings &amp; Updates
+                </button>
               </div>
             </>
           )}
@@ -180,6 +193,15 @@ export function TopStatusBar({
           <span
             className={`h-1.5 w-1.5 rounded-full ${ftmsBroadcasting ? "animate-soft-pulse bg-[#30d158]" : "bg-white/35"}`}
           />
+        </button>
+
+        <button
+          onClick={onOpenSettings}
+          className="inline-flex items-center justify-center rounded-full px-2 py-1 text-white/80 transition hover:bg-white/[0.12] hover:text-white whitespace-nowrap"
+          title="Settings & Software Update"
+          aria-label="Settings & Software Update"
+        >
+          <Settings className="h-3.5 w-3.5" />
         </button>
 
         {hrConnected && (

@@ -11,6 +11,7 @@ import { HomeScreen } from "./components/HomeScreen";
 import { MediaOverlayScreen } from "./components/MediaOverlayScreen";
 import { ProfileModal } from "./components/ProfileModal";
 import { RideCockpit } from "./components/RideCockpit";
+import { SettingsSheet } from "./components/SettingsSheet";
 import { SummaryScreen } from "./components/SummaryScreen";
 import { TopStatusBar } from "./components/TopStatusBar";
 import { WorkoutsSheet } from "./components/WorkoutsSheet";
@@ -63,6 +64,7 @@ export function App() {
   const [launchAppleTvAfterSignIn, setLaunchAppleTvAfterSignIn] = useState(false);
   const [workoutsSheetOpen, setWorkoutsSheetOpen] = useState(false);
   const [historySheetOpen, setHistorySheetOpen] = useState(false);
+  const [settingsSheetOpen, setSettingsSheetOpen] = useState(false);
 
   const activeRider = useMemo(
     () => profiles.find((p) => p.id === activeRiderId) ?? profiles[0],
@@ -196,6 +198,8 @@ export function App() {
           setLaunchAppleTvAfterSignIn(false);
         } else if (profileModalOpen) {
           setProfileModalOpen(false);
+        } else if (settingsSheetOpen) {
+          setSettingsSheetOpen(false);
         } else if (workoutsSheetOpen) {
           setWorkoutsSheetOpen(false);
         } else if (historySheetOpen) {
@@ -238,6 +242,7 @@ export function App() {
     rideActive,
     appleTvModalOpen,
     profileModalOpen,
+    settingsSheetOpen,
     workoutsSheetOpen,
     historySheetOpen,
     screen,
@@ -415,6 +420,7 @@ export function App() {
               setAppleTvModalOpen(true);
             }}
             onOpenBridge={openBridge}
+            onOpenSettings={() => setSettingsSheetOpen(true)}
             onGoHome={() => setScreen("home")}
             ftmsBroadcasting={ftmsBroadcasting}
             hrConnected={hrConnected}
@@ -542,6 +548,13 @@ export function App() {
                   setScreen("summary");
                 }}
                 onClose={() => setHistorySheetOpen(false)}
+              />
+            )}
+
+            {settingsSheetOpen && (
+              <SettingsSheet
+                onToast={showToast}
+                onClose={() => setSettingsSheetOpen(false)}
               />
             )}
 
